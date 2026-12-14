@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <!-- QuICS majolica tile (original design, in the manner of Sicilian riggiole).
+       Interlocking circles; an eight-petal rosette at the centre; four tiles complete a flower at each corner. -->
+  <defs>
+    <clipPath id="c"><rect width="100" height="100"/></clipPath>
+    <ellipse id="petal" cx="0" cy="-17" rx="5.2" ry="12" />
+    <ellipse id="cpetal" cx="0" cy="-15" rx="7" ry="13" />
+  </defs>
+  <rect width="100" height="100" fill="#FAF6EE"/>
+  <g clip-path="url(#c)">
+    <circle cx="50" cy="50" r="46" fill="none" stroke="#1F3A8A" stroke-width="2.6"/>
+    <g fill="none" stroke="#1F3A8A" stroke-width="1.4">
+      <circle cx="0" cy="0" r="46"/><circle cx="100" cy="0" r="46"/>
+      <circle cx="0" cy="100" r="46"/><circle cx="100" cy="100" r="46"/>
+    </g>
+    <g id="corner" fill="#D99A2B" stroke="#1F3A8A" stroke-width="1.6">
+      <use href="#cpetal" transform="rotate(45)"/><use href="#cpetal" transform="rotate(135)"/>
+      <use href="#cpetal" transform="rotate(225)"/><use href="#cpetal" transform="rotate(315)"/>
+      <circle r="6" fill="#1F3A8A"/>
+    </g>
+    <use href="#corner" x="100"/><use href="#corner" y="100"/><use href="#corner" x="100" y="100"/>
+    <g fill="#1F3A8A">
+      <circle cx="50" cy="0" r="4"/><circle cx="50" cy="100" r="4"/>
+      <circle cx="0" cy="50" r="4"/><circle cx="100" cy="50" r="4"/>
+    </g>
+    <g transform="translate(50 50)" fill="#1F3A8A">
+      <use href="#petal"/><use href="#petal" transform="rotate(45)"/>
+      <use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(135)"/>
+      <use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(225)"/>
+      <use href="#petal" transform="rotate(270)"/><use href="#petal" transform="rotate(315)"/>
+      <circle r="7.5" fill="#D99A2B" stroke="#1F3A8A" stroke-width="1.6"/>
+      <circle r="2.6"/>
+    </g>
+  </g>
+</svg>

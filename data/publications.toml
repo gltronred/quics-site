@@ -1,0 +1,44 @@
+# Curated publication list for the Publications page.
+# `include`: DOIs shown on the site (metadata fetched from Crossref, cached in data/cache/).
+# `exclude`: DOIs reviewed and deliberately left out (so `orcid.py candidates` stops listing them).
+# [[extra]]: items without a DOI (arXiv preprints etc.).
+# `selected`: DOIs featured on the home page (3–5).
+
+include = [
+  "10.3390/e28101060",              # Hybrid search, Entropy 2026
+  "10.3390/quantum7020024",         # Quantum hashing review, Quantum Reports 2025
+  "10.3389/fcomp.2025.1519212",     # Shallow QFA, Frontiers CS 2025
+  "10.1134/s199508022302021x",
+  "10.1134/s1995080223020038",
+  "10.3390/math11224707",
+  "10.20948/dms-2022-13",
+  "10.1016/j.tcs.2022.02.026",
+  "10.26907/2541-7746.2020.3.259-268",
+  "10.1134/s1995080218070211",
+  "10.1134/s1995080218070028",
+  "10.22364/bjmc.2016.4.4.17",
+  "10.1134/s1995080216060202",
+  "10.1134/s1995080216020165",
+]
+
+exclude = []
+
+selected = [
+  "10.3390/e28101060",
+  "10.3390/quantum7020024",
+  "10.3389/fcomp.2025.1519212",
+]
+
+[[extra]]
+title = "Comparing Quantum Machine Learning Approaches in Astrophysical Signal Detection"
+authors = "TODO: authors"
+venue = "arXiv preprint"
+year = 2025
+url = "TODO: arXiv URL"
+
+[[extra]]
+title = "Minimizing collisions for quantum hashing"
+authors = "TODO: authors"
+venue = "Journal of Engineering and Applied Sciences 12"
+year = 2017
+url = "TODO: link (DOI 10.3923/jeasci.2017.877.880 does not resolve)"

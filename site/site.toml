@@ -1,0 +1,51 @@
+# Site-wide settings used by scripts/build.py.
+
+title = "QuICS Lab"
+tagline = "Quantum Computing and Information Systems · University of Messina"
+base_url = "https://quics.unime.it"
+# Folder of the media library where the files of assets/media/ were uploaded (see docs/APPLY.md).
+# WordPress puts uploads in a year/month folder: upload all of them in the same month.
+media_base = "https://quics.unime.it/wp-content/uploads/sites/47/TODO-YYYY/TODO-MM"
+theme = "twentytwentyfive"
+
+# Pages in menu order. `file` is in content/pages/. The page with front = true becomes the home page.
+[[page]]
+slug = "home"
+title = "Home"
+file = "home.html"
+front = true
+
+[[page]]
+slug = "research"
+title = "Research"
+file = "research.html"
+
+[[page]]
+slug = "people"
+title = "People"
+file = "people.html"
+
+[[page]]
+slug = "publications"
+title = "Publications"
+file = "publications.html"
+
+[[page]]
+slug = "theses"
+title = "Theses"
+file = "theses.html"
+
+[[page]]
+slug = "collaborations"
+title = "Collaborations & Projects"
+file = "collaborations.html"
+
+[[page]]
+slug = "contact"
+title = "Contact"
+file = "contact.html"
+
+[[page]]
+slug = "it"
+title = "QuICS Lab in breve"
+file = "it.html"

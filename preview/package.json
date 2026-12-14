@@ -1,0 +1,7 @@
+{
+  "name": "quics-preview-tools",
+  "private": true,
+  "type": "module",
+  "description": "Block validation / screenshots against the local WordPress Playground preview.",
+  "dependencies": { "playwright-core": "^1.51.0" }
+}

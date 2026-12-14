@@ -1,0 +1,6 @@
+data/cache/
+dist/
+__pycache__/
+preview/.screens/
+dist-preview/
+preview/node_modules/

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/",
+  "login": true,
+  "steps": [
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/mu-plugins/simulate-multisite-admin.php",
+      "data": "<?php\n// Like a site admin on a multisite network: no unfiltered HTML, no custom CSS.\nadd_filter('map_meta_cap', function ($caps, $cap) {\n  return in_array($cap, ['unfiltered_html', 'edit_css'], true) ? ['do_not_allow'] : $caps;\n}, 10, 2);\n"
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "vfs",
+        "path": "/quics/data/cache/wp/wordpress-importer.zip"
+      }
+    },
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "vfs",
+        "path": "/quics/data/cache/wp/__THEME__.zip"
+      },
+      "ifAlreadyInstalled": "skip",
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php'; foreach (get_posts(['post_type' => ['post', 'page'], 'post_status' => 'any', 'numberposts' => -1]) as $p) { if ($p->post_name !== 'privacy-policy') wp_delete_post($p->ID, true); } wp_update_post(['ID' => (int) get_option('wp_page_for_privacy_policy'), 'post_status' => 'publish', 'post_title' => 'Cookie policy']);"
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php define('WP_LOAD_IMPORTERS', true); require '/wordpress/wp-load.php'; require_once ABSPATH . 'wp-admin/includes/admin.php'; require_once WP_PLUGIN_DIR . '/wordpress-importer/wordpress-importer.php'; wp_set_current_user(1); $i = new WP_Import(); $i->fetch_attachments = false; ob_start(); $i->import('/quics/dist-preview/quics-import.xml'); ob_end_clean();"
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php'; require_once ABSPATH . 'wp-admin/includes/media.php'; require_once ABSPATH . 'wp-admin/includes/file.php'; require_once ABSPATH . 'wp-admin/includes/image.php'; wp_set_current_user(1); function quics_upload($src) { $tmp = wp_tempnam(); copy($src, $tmp); return media_handle_sideload(['name' => basename($src), 'tmp_name' => $tmp], 0); } $logo = quics_upload('/quics/assets/quics-mark.png'); $icon = quics_upload('/quics/assets/site-icon-512.png'); update_option('site_logo', $logo); set_theme_mod('custom_logo', $logo); update_option('site_icon', $icon); update_option('show_on_front', 'page'); update_option('page_on_front', get_page_by_path('home')->ID); update_option('blogname', 'QuICS Lab'); update_option('blogdescription', 'Quantum Computing and Information Systems · University of Messina'); update_option('permalink_structure', '/%postname%/'); flush_rewrite_rules();"
+    }
+  ]
+}

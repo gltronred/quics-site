@@ -1,0 +1,29 @@
+# Group members. Order here = order on the People page and the home page.
+# Fields: name, role, orcid, profile (UniMe page URL), bio (one short paragraph), interests (short tags),
+# aliases (other spellings of the family name in author lists; optional),
+# photo (file name of the portrait in the media library, e.g. "distefano.jpg"; empty = majolica placeholder).
+
+[[person]]
+name = "Salvatore Distefano"
+role = "TODO: verify role (e.g. Associate Professor of Computer Science)"
+orcid = "0000-0002-2752-626X"
+profile = "TODO: UniMe profile URL"
+bio = "Works on distributed systems, from cloud and edge computing to the Internet of Things, with a long record in dependability and performance evaluation of complex systems. At QuICS he brings the systems view: how quantum resources fit into real computing infrastructures."
+interests = ["Distributed systems", "Edge & cloud", "Dependability"]
+
+[[person]]
+name = "Maurizio Giacobbe"
+role = "Researcher"
+orcid = "0000-0001-6178-7132"
+profile = "TODO: UniMe profile URL"
+bio = "Electronic engineer with a PhD in Advanced Technologies for Information Engineering. His research covers cyber-physical systems, IoT, edge–cloud infrastructures and their security, with applications to smart cities."
+interests = ["Cyber-physical systems", "IoT", "Security"]
+
+[[person]]
+name = "Mansur Ziiatdinov"
+role = "TODO: verify role (e.g. Researcher)"
+orcid = "0000-0001-7415-2726"
+aliases = ["Ziatdinov"]
+profile = "https://gltronred.info"
+bio = "Works on quantum algorithms and complexity: quantum hashing and fingerprinting, quantum finite automata, and hybrid quantum–classical optimisation. Previously a researcher at Kazan Federal University."
+interests = ["Quantum algorithms", "Quantum automata", "Hybrid computing"]
