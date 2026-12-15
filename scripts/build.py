@@ -4,7 +4,8 @@
     scripts/build.py                     build dist/ (pages, parts, styles, quics-import.xml)
     scripts/build.py --release           same, but fail if any TODO or unresolved token remains
     scripts/build.py --page publications print one page's block markup (to paste into the editor)
-    scripts/build.py --base-url URL --out DIR --theme SLUG   overrides for previews / other themes
+    scripts/build.py --theme twentytwentyone   build for the classic theme (live site) instead
+    scripts/build.py --base-url URL --media-base URL --out DIR   overrides for previews
 
 Generated content is inserted where a page contains a placeholder block:
     <!-- wp:quics/people /-->                person cards        (data/people.toml)
@@ -30,6 +31,31 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DOI_CACHE = ROOT / "data" / "cache" / "doi"
 UA = "quics-site-builder/1.0"
+
+# Literal design values used in generated blocks. Page content is theme-neutral (no named presets),
+# so it renders the same under Twenty Twenty-Five and Twenty Twenty-One (whose palettes differ).
+MUTED, LINE, INK = "#5E574C", "#E2D7C3", "#1C1A17"
+SMALL = "0.875rem"
+MEDIUM = "clamp(1rem, 0.95rem + 0.25vw, 1.125rem)"
+LARGE = "clamp(1.1875rem, 1.1rem + 0.45vw, 1.375rem)"
+SP30, SP50 = "1rem", "clamp(2rem, 5vw, 3.5rem)"
+
+
+def muted_small(html_text, margin_top=None):
+    """Paragraph in small, muted text (the most common block in generated content)."""
+    if margin_top:
+        return f"""<!-- wp:paragraph {{"style":{{"color":{{"text":"{MUTED}"}},"spacing":{{"margin":{{"top":"{margin_top}"}}}},"typography":{{"fontSize":"{SMALL}"}}}}}} -->
+<p class="has-text-color" style="color:{MUTED};margin-top:{margin_top};font-size:{SMALL}">{html_text}</p>
+<!-- /wp:paragraph -->"""
+    return f"""<!-- wp:paragraph {{"style":{{"color":{{"text":"{MUTED}"}},"typography":{{"fontSize":"{SMALL}"}}}}}} -->
+<p class="has-text-color" style="color:{MUTED};font-size:{SMALL}">{html_text}</p>
+<!-- /wp:paragraph -->"""
+
+
+def small(html_text):
+    return f"""<!-- wp:paragraph {{"style":{{"typography":{{"fontSize":"{SMALL}"}}}}}} -->
+<p style="font-size:{SMALL}">{html_text}</p>
+<!-- /wp:paragraph -->"""
 
 
 def load_toml(rel):
@@ -131,14 +157,12 @@ def pub_block(p):
                                   str(p["year"]) if p["year"] else "") if x)
     if p["url"].startswith("TODO"):
         meta += " · " + esc(p["url"])
-    return f"""<!-- wp:group {{"style":{{"spacing":{{"padding":{{"top":"var:preset|spacing|30","bottom":"var:preset|spacing|30"}},"blockGap":"0.25rem"}},"border":{{"bottom":{{"color":"var:preset|color|line","width":"1px"}}}}}},"layout":{{"type":"default"}}}} -->
-<div class="wp-block-group" style="border-bottom-color:var(--wp--preset--color--line);border-bottom-width:1px;padding-top:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--30)"><!-- wp:paragraph {{"style":{{"typography":{{"fontWeight":"600"}},"elements":{{"link":{{"color":{{"text":"var:preset|color|ink"}}}}}}}}}} -->
+    return f"""<!-- wp:group {{"style":{{"spacing":{{"padding":{{"top":"{SP30}","bottom":"{SP30}"}},"blockGap":"0.25rem"}},"border":{{"bottom":{{"color":"{LINE}","width":"1px"}}}}}},"layout":{{"type":"default"}}}} -->
+<div class="wp-block-group" style="border-bottom-color:{LINE};border-bottom-width:1px;padding-top:{SP30};padding-bottom:{SP30}"><!-- wp:paragraph {{"style":{{"typography":{{"fontWeight":"600"}},"elements":{{"link":{{"color":{{"text":"{INK}"}}}}}}}}}} -->
 <p class="has-link-color" style="font-weight:600">{title}</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph {{"textColor":"muted","fontSize":"small"}} -->
-<p class="has-muted-color has-text-color has-small-font-size">{meta}</p>
-<!-- /wp:paragraph --></div>
+{muted_small(meta)}</div>
 <!-- /wp:group -->"""
 
 
@@ -155,14 +179,12 @@ def publications_page(items, people):
     for p in items:
         by_year.setdefault(p["year"], []).append(p)
     for year, ps in by_year.items():
-        out.append(f"""<!-- wp:heading {{"style":{{"spacing":{{"margin":{{"top":"var:preset|spacing|50"}}}}}},"fontSize":"large"}} -->
-<h2 class="wp-block-heading has-large-font-size" style="margin-top:var(--wp--preset--spacing--50)">{year or "Undated"}</h2>
+        out.append(f"""<!-- wp:heading {{"style":{{"spacing":{{"margin":{{"top":"{SP50}"}}}},"typography":{{"fontSize":"{LARGE}"}}}}}} -->
+<h2 class="wp-block-heading" style="margin-top:{SP50};font-size:{LARGE}">{year or "Undated"}</h2>
 <!-- /wp:heading -->""")
         out.append(pub_list(ps))
     links = " · ".join(f'<a href="https://orcid.org/{p["orcid"]}">{esc(p["name"])}</a>' for p in people)
-    out.append(f"""<!-- wp:paragraph {{"textColor":"muted","fontSize":"small","style":{{"spacing":{{"margin":{{"top":"var:preset|spacing|50"}}}}}}}} -->
-<p class="has-muted-color has-text-color has-small-font-size" style="margin-top:var(--wp--preset--spacing--50)">Full publication lists on ORCID: {links}</p>
-<!-- /wp:paragraph -->""")
+    out.append(muted_small(f"Full publication lists on ORCID: {links}", margin_top=SP50))
     return "\n\n".join(out)
 
 
@@ -198,27 +220,19 @@ def person_card(p):
     return f"""<!-- wp:group {{"style":{{"spacing":{{"blockGap":"0.75rem"}}}},"layout":{{"type":"default"}}}} -->
 <div class="wp-block-group">{photo_block(p)}
 
-<!-- wp:group {{"style":{{"spacing":{{"blockGap":"0.15rem","margin":{{"top":"var:preset|spacing|30"}}}}}},"layout":{{"type":"default"}}}} -->
-<div class="wp-block-group" style="margin-top:var(--wp--preset--spacing--30)"><!-- wp:heading {{"fontSize":"large"}} -->
-<h2 class="wp-block-heading has-large-font-size">{esc(p["name"])}</h2>
+<!-- wp:group {{"style":{{"spacing":{{"blockGap":"0.15rem","margin":{{"top":"{SP30}"}}}}}},"layout":{{"type":"default"}}}} -->
+<div class="wp-block-group" style="margin-top:{SP30}"><!-- wp:heading {{"style":{{"typography":{{"fontSize":"{LARGE}"}}}}}} -->
+<h2 class="wp-block-heading" style="font-size:{LARGE}">{esc(p["name"])}</h2>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {{"textColor":"muted","fontSize":"small"}} -->
-<p class="has-muted-color has-text-color has-small-font-size">{esc(p["role"])}</p>
-<!-- /wp:paragraph --></div>
+{muted_small(esc(p["role"]))}</div>
 <!-- /wp:group -->
 
-<!-- wp:paragraph {{"fontSize":"small"}} -->
-<p class="has-small-font-size">{esc(p["bio"])}</p>
-<!-- /wp:paragraph -->
+{small(esc(p["bio"]))}
 
-<!-- wp:paragraph {{"textColor":"muted","fontSize":"small"}} -->
-<p class="has-muted-color has-text-color has-small-font-size">{interests}</p>
-<!-- /wp:paragraph -->
+{muted_small(interests)}
 
-<!-- wp:paragraph {{"fontSize":"small"}} -->
-<p class="has-small-font-size"><a href="https://orcid.org/{p["orcid"]}">ORCID</a> · {profile_link(p)}</p>
-<!-- /wp:paragraph --></div>
+{small(f'<a href="https://orcid.org/{p["orcid"]}">ORCID</a> · ' + profile_link(p))}</div>
 <!-- /wp:group -->"""
 
 
@@ -227,13 +241,11 @@ def person_strip_item(p):
     return f"""<!-- wp:group {{"style":{{"spacing":{{"blockGap":"0.5rem"}}}},"layout":{{"type":"default"}}}} -->
 <div class="wp-block-group">{photo_block(p, "96px")}
 
-<!-- wp:heading {{"level":3,"fontSize":"medium","style":{{"spacing":{{"margin":{{"top":"0.75rem"}}}}}}}} -->
-<h3 class="wp-block-heading has-medium-font-size" style="margin-top:0.75rem">{esc(p["name"])}</h3>
+<!-- wp:heading {{"level":3,"style":{{"spacing":{{"margin":{{"top":"0.75rem"}}}},"typography":{{"fontSize":"{MEDIUM}"}}}}}} -->
+<h3 class="wp-block-heading" style="margin-top:0.75rem;font-size:{MEDIUM}">{esc(p["name"])}</h3>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {{"textColor":"muted","fontSize":"small"}} -->
-<p class="has-muted-color has-text-color has-small-font-size">{interests}</p>
-<!-- /wp:paragraph --></div>
+{muted_small(interests)}</div>
 <!-- /wp:group -->"""
 
 
@@ -241,7 +253,7 @@ def grid(items, min_width, wide=False):
     align = ',"align":"wide"' if wide else ""
     cls = " alignwide" if wide else ""
     inner = "\n\n".join(items)
-    return f"""<!-- wp:group {{"style":{{"spacing":{{"blockGap":"var:preset|spacing|30"}}}}{align},"layout":{{"type":"grid","minimumColumnWidth":"{min_width}"}}}} -->
+    return f"""<!-- wp:group {{"style":{{"spacing":{{"blockGap":"{SP30}"}}}}{align},"layout":{{"type":"grid","minimumColumnWidth":"{min_width}"}}}} -->
 <div class="wp-block-group{cls}">{inner}</div>
 <!-- /wp:group -->"""
 
@@ -260,8 +272,13 @@ def cdata(s):
     return "<![CDATA[" + s.replace("]]>", "]]]]><![CDATA[>") + "]]>"
 
 
-def wxr_item(pid, title, slug, ptype, content, date, order=0, terms=()):
+CLASSIC_THEMES = {"twentytwentyone"}  # themes without Site Editor: header/footer/styles come from the Customizer
+
+
+def wxr_item(pid, title, slug, ptype, content, date, order=0, terms=(), meta=()):
     cats = "".join(f'\n\t\t<category domain="{d}" nicename="{n}">{cdata(n)}</category>' for d, n in terms)
+    metas = "".join(f"\n\t\t<wp:postmeta><wp:meta_key>{cdata(k)}</wp:meta_key><wp:meta_value>{cdata(str(v))}</wp:meta_value></wp:postmeta>"
+                    for k, v in meta)
     return f"""
 	<item>
 		<title>{cdata(title)}</title>
@@ -280,16 +297,22 @@ def wxr_item(pid, title, slug, ptype, content, date, order=0, terms=()):
 		<wp:menu_order>{order}</wp:menu_order>
 		<wp:post_type>{cdata(ptype)}</wp:post_type>
 		<wp:post_password>{cdata("")}</wp:post_password>
-		<wp:is_sticky>0</wp:is_sticky>{cats}
+		<wp:is_sticky>0</wp:is_sticky>{cats}{metas}
 	</item>"""
 
 
-def wxr(site, pages, parts, templates, styles, theme):
-    date = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
-    items, pid = [], 90001
-    for i, (meta, content) in enumerate(pages):
-        items.append(wxr_item(pid, meta["title"], meta["slug"], "page", content, date, order=i))
-        pid += 1
+def nav_links(header):
+    """(label, url) of the navigation links in the block header: the one place the menu is defined."""
+    out = []
+    for m in re.finditer(r"<!-- wp:navigation-link (\{.*?\}) /-->", header):
+        a = json.loads(m.group(1))
+        out.append((a["label"], a["url"]))
+    return out
+
+
+def block_theme_items(pages, parts, templates, styles, theme, date, pid):
+    """Twenty Twenty-Five / Twenty Twenty-Three: template parts, templates and global styles."""
+    items, terms = [], []
     for slug, content in parts.items():
         items.append(wxr_item(pid, slug.title(), slug, "wp_template_part", content, date,
                               terms=[("wp_theme", theme), ("wp_template_part_area", slug)]))
@@ -307,9 +330,43 @@ def wxr(site, pages, parts, templates, styles, theme):
             user_styles["settings"][group][key] = {"custom": user_styles["settings"][group][key]}
     items.append(wxr_item(pid, "Custom Styles", f"wp-global-styles-{theme}", "wp_global_styles",
                           json.dumps(user_styles), date, terms=[("wp_theme", theme)]))
+    return items, terms
+
+
+def classic_theme_items(parts, date, pid):
+    """Twenty Twenty-One + Twentig: the footer as a synced pattern (Twentig shows it as the site footer)
+    and the header links as a classic menu. The Customizer does the rest (site/tt21/customizer.json)."""
+    items = [wxr_item(pid, "QuICS footer", "quics-footer", "wp_block", parts["footer"], date)]
+    pid += 1
+    menu = "quics-main"
+    terms = [f"""
+	<wp:term><wp:term_id>{pid}</wp:term_id><wp:term_taxonomy>nav_menu</wp:term_taxonomy><wp:term_slug>{cdata(menu)}</wp:term_slug><wp:term_name>{cdata("QuICS main")}</wp:term_name></wp:term>"""]
+    for i, (label, url) in enumerate(nav_links(parts["header"]), 1):
+        pid += 1
+        items.append(wxr_item(pid, label, f"quics-menu-{i}", "nav_menu_item", "", date, order=i,
+                              terms=[("nav_menu", menu)],
+                              meta=[("_menu_item_type", "custom"), ("_menu_item_menu_item_parent", 0),
+                                    ("_menu_item_object_id", pid), ("_menu_item_object", "custom"),
+                                    ("_menu_item_target", ""), ("_menu_item_classes", 'a:1:{i:0;s:0:"";}'),
+                                    ("_menu_item_xfn", ""), ("_menu_item_url", url)]))
+    return items, terms
+
+
+def wxr(site, pages, parts, templates, styles, theme):
+    date = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+    items, pid = [], 90001
+    classic = theme in CLASSIC_THEMES
+    for i, (meta, content) in enumerate(pages):
+        template = meta.get("classic_template") if classic else None
+        items.append(wxr_item(pid, meta["title"], meta["slug"], "page", content, date, order=i,
+                              meta=[("_wp_page_template", template)] if template else ()))
+        pid += 1
+    extra, terms = (classic_theme_items(parts, date, pid) if classic
+                    else block_theme_items(pages, parts, templates, styles, theme, date, pid))
+    items += extra
     base = site["base_url"].rstrip("/")
     return f"""<?xml version="1.0" encoding="UTF-8" ?>
-<!-- Generated by scripts/build.py. Import via Tools > Import > WordPress. -->
+<!-- Generated by scripts/build.py for {theme}. Import via Tools > Import > WordPress. -->
 <rss version="2.0"
 	xmlns:excerpt="http://wordpress.org/export/1.2/excerpt/"
 	xmlns:content="http://purl.org/rss/1.0/modules/content/"
@@ -324,11 +381,35 @@ def wxr(site, pages, parts, templates, styles, theme):
 	<wp:wxr_version>1.2</wp:wxr_version>
 	<wp:base_site_url>{base}</wp:base_site_url>
 	<wp:base_blog_url>{base}</wp:base_blog_url>
-	<wp:author><wp:author_id>1</wp:author_id><wp:author_login>{cdata("admin")}</wp:author_login><wp:author_email>{cdata("")}</wp:author_email><wp:author_display_name>{cdata("admin")}</wp:author_display_name></wp:author>
+	<wp:author><wp:author_id>1</wp:author_id><wp:author_login>{cdata("admin")}</wp:author_login><wp:author_email>{cdata("")}</wp:author_email><wp:author_display_name>{cdata("admin")}</wp:author_display_name></wp:author>{"".join(terms)}
 {"".join(items)}
 </channel>
 </rss>
 """
+
+
+def customizer_checklist(site, theme):
+    """Markdown checklist of the Customizer settings for the classic theme, from site/tt21/customizer.json."""
+    data = json.loads((ROOT / "site/tt21/customizer.json").read_text())
+    media = site["media_base"].rstrip("/")
+    lines = [f"# Customizer settings for {theme} + Twentig", "",
+             "Generated from `site/tt21/customizer.json` by `scripts/build.py`. "
+             "In wp-admin open *Appearance → Customize* and set:", ""]
+    for s in data["settings"]:
+        v = s["value"]
+        if isinstance(v, dict) and "media" in v:
+            v = f"select `{v['media']}` from the media library ({media}/{v['media']})"
+        elif isinstance(v, dict) and "wp_block" in v:
+            v = f"select the pattern “{v['wp_block']}”"
+        elif isinstance(v, dict) and "nav_menu" in v:
+            v = "; ".join(f"{loc}: menu “{slug}”" for loc, slug in v["nav_menu"].items())
+        elif isinstance(v, bool):
+            v = "on" if v else "off"
+        lines.append(f"- [ ] **{s['where']}**: `{v}`" if not isinstance(v, str) or not v.startswith(("select", "primary"))
+                     else f"- [ ] **{s['where']}**: {v}")
+    lines += ["", "Then **Publish**, and outside the Customizer:", ""]
+    lines += [f"- [ ] {o}" for o in data.get("other", [])]
+    return "\n".join(lines) + "\n"
 
 
 def main():
@@ -339,6 +420,8 @@ def main():
     ap.add_argument("--media-base", help="override media_base from site/site.toml")
     ap.add_argument("--theme", help="override theme slug from site/site.toml")
     ap.add_argument("--out", default="dist", help="output directory (default: dist)")
+    ap.add_argument("--skip-pages", action="store_true",
+                    help="leave pages out of the WXR (switching theme on a site whose pages are already live)")
     args = ap.parse_args()
 
     site = load_toml("site/site.toml")
@@ -385,7 +468,9 @@ def main():
     for slug, content in parts.items():
         (out / "parts" / f"{slug}.html").write_text(content)
     (out / "styles.json").write_text(json.dumps(styles, indent=2))
-    (out / "quics-import.xml").write_text(wxr(site, pages, parts, templates, styles, theme))
+    (out / "quics-import.xml").write_text(wxr(site, [] if args.skip_pages else pages, parts, templates, styles, theme))
+    if theme in CLASSIC_THEMES:
+        (out / "tt21-customizer.md").write_text(customizer_checklist(site, theme))
     print(f"Built {len(pages)} pages, {len(items)} publications → {out}/quics-import.xml (theme {theme})")
     if problems:
         print(f"\n{len(problems)} open items:", *problems, sep="\n  ", file=sys.stderr)

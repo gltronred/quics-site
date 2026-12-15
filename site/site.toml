@@ -6,7 +6,8 @@ base_url = "https://quics.unime.it"
 # Folder of the media library where the files of assets/media/ were uploaded (see docs/APPLY.md).
 # WordPress puts uploads in a year/month folder: upload all of them in the same month.
 media_base = "https://quics.unime.it/wp-content/uploads/sites/47/2026/12"
-theme = "twentytwentyfive"
+# twentytwentyone: the live site (classic theme + Twentig). twentytwentyfive: block-theme alternative.
+theme = "twentytwentyone"
 
 # Pages in menu order. `file` is in content/pages/. The page with front = true becomes the home page.
 [[page]]
@@ -14,6 +15,8 @@ slug = "home"
 title = "Home"
 file = "home.html"
 front = true
+# On Twenty Twenty-One (Twentig): header over the hero photo, no page title.
+classic_template = "tw-header-transparent-light.php"
 
 [[page]]
 slug = "research"

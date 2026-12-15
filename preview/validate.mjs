@@ -57,7 +57,17 @@ for (const file of files) {
     });
     const blocks = parse(content);
     walk(blocks);
-    const rebuild = (b) => (b.name === "core/missing" ? b : createBlock(b.name, b.attributes, b.innerBlocks.map(rebuild)));
+    // Rebuild every block from its attributes. Generated classes (has-*, is-*, wp-*) are recomputed by
+    // save(), so leftovers in className are dropped instead of being kept as custom classes.
+    const GENERATED = /^(has-|wp-|is-(dark|light|layout|position|resized))/;
+    const rebuild = (b) => {
+      if (b.name === "core/missing") return b;
+      const attrs = { ...b.attributes };
+      if (attrs.className) {
+        attrs.className = attrs.className.split(/\s+/).filter((c) => c && !GENERATED.test(c)).join(" ") || undefined;
+      }
+      return createBlock(b.name, attrs, b.innerBlocks.map(rebuild));
+    };
     return { invalid, canonical: serialize(blocks.map(rebuild)) };
   }, src);
   if (fix) {

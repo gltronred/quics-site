@@ -1,0 +1,170 @@
+{
+  "_comment": "Customizer settings for Twenty Twenty-One + Twentig (theme mods). Applied automatically in the preview; on the live site follow dist/tt21-customizer.md, generated from this file. Special values: {\"media\": file} = that file in the media library, {\"wp_block\": title} = that synced pattern, {\"nav_menu\": {location: slug}} = menu assignment.",
+  "settings": [
+    {
+      "id": "custom_logo",
+      "value": {
+        "media": "logo-quics-unime.png"
+      },
+      "where": "Site Identity → Logo"
+    },
+    {
+      "id": "twentig_custom_logo_alt",
+      "value": {
+        "media": "logo-quics-unime-light.png"
+      },
+      "where": "Site Identity → Alternate Logo"
+    },
+    {
+      "id": "display_title_and_tagline",
+      "value": false,
+      "where": "Site Identity → Display Site Title & Tagline (untick)"
+    },
+    {
+      "id": "twentig_logo_width",
+      "value": 240,
+      "where": "Site Identity → Logo Width (px)"
+    },
+    {
+      "id": "twentig_logo_width_mobile",
+      "value": 180,
+      "where": "Site Identity → Logo Width on Mobile (px)"
+    },
+    {
+      "id": "background_color",
+      "value": "#FAF6EE",
+      "where": "Colors & Dark Mode → Background color"
+    },
+    {
+      "id": "twentig_primary_color",
+      "value": "#1C1A17",
+      "where": "Colors & Dark Mode → Body → Text Color"
+    },
+    {
+      "id": "twentig_content_link_color",
+      "value": "#1F3A8A",
+      "where": "Colors & Dark Mode → Body → Content Link Color"
+    },
+    {
+      "id": "twentig_button_background_color",
+      "value": "#1F3A8A",
+      "where": "Colors & Dark Mode → Buttons → Background Color"
+    },
+    {
+      "id": "twentig_button_text_color",
+      "value": "#FAF6EE",
+      "where": "Colors & Dark Mode → Buttons → Text Color"
+    },
+    {
+      "id": "twentig_button_hover_background_color",
+      "value": "#162A66",
+      "where": "Colors & Dark Mode → Buttons → Hover Background Color"
+    },
+    {
+      "id": "twentig_header_link_color",
+      "value": "#1C1A17",
+      "where": "Colors & Dark Mode → Header → Link Color"
+    },
+    {
+      "id": "twentig_header_link_hover_color",
+      "value": "#1F3A8A",
+      "where": "Colors & Dark Mode → Header → Link Hover/Active Color"
+    },
+    {
+      "id": "twentig_subtle_background_color",
+      "value": "#F1E9DA",
+      "where": "Colors & Dark Mode → Subtle Background Color"
+    },
+    {
+      "id": "twentig_body_font_size",
+      "value": 18,
+      "where": "Fonts → Body Font Size (px)"
+    },
+    {
+      "id": "twentig_heading_font",
+      "value": "'Source Serif 4', serif",
+      "where": "Fonts → Headings Font: Source Serif 4"
+    },
+    {
+      "id": "twentig_heading_font_weight",
+      "value": "500",
+      "where": "Fonts → Headings Font Weight: 500"
+    },
+    {
+      "id": "twentig_heading_letter_spacing",
+      "value": 0,
+      "where": "Fonts → Headings Letter Spacing: 0"
+    },
+    {
+      "id": "twentig_h1_font_size",
+      "value": 60,
+      "where": "Fonts → Page Title Font Size (px)"
+    },
+    {
+      "id": "twentig_local_fonts",
+      "value": true,
+      "where": "Fonts → Font Hosting → Host Google Fonts locally (tick)"
+    },
+    {
+      "id": "twentig_default_width",
+      "value": 720,
+      "where": "Site Layout → Text Width (px)"
+    },
+    {
+      "id": "twentig_wide_width",
+      "value": 1120,
+      "where": "Site Layout → Wide Width (px)"
+    },
+    {
+      "id": "twentig_header_decoration",
+      "value": "",
+      "where": "Header → Header Decoration: None"
+    },
+    {
+      "id": "nav_menu_locations",
+      "value": {
+        "nav_menu": {
+          "primary": "quics-main"
+        }
+      },
+      "where": "Menus → Menu Locations → Primary menu: QuICS main"
+    },
+    {
+      "id": "twentig_footer_layout",
+      "value": "custom",
+      "where": "Footer → Footer Layout: Blocks"
+    },
+    {
+      "id": "twentig_footer_content",
+      "value": {
+        "wp_block": "QuICS footer"
+      },
+      "where": "Footer → Footer Content: QuICS footer"
+    },
+    {
+      "id": "twentig_footer_credit",
+      "value": "none",
+      "where": "Footer → Credit: None"
+    },
+    {
+      "id": "twentig_page_title_border",
+      "value": false,
+      "where": "Page → Standard Pages → Display a separator between the title and the content (untick)"
+    },
+    {
+      "id": "twentig_page_title_width",
+      "value": "text-width",
+      "where": "Page → Standard Pages → Page Title Width: Text width"
+    },
+    {
+      "id": "twentig_button_shape",
+      "value": "rounded",
+      "where": "Additional Styling → Button Shape: Rounded"
+    }
+  ],
+  "other": [
+    "Appearance → Widgets → Footer: remove every widget (the footer is the “QuICS footer” pattern).",
+    "Settings → Reading: Your homepage displays → A static page, Homepage → Home.",
+    "Pages → Home: check that Page Attributes → Template is “Twentig - Transparent header light” (set by the import)."
+  ]
+}

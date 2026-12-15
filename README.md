@@ -28,11 +28,24 @@ python3 scripts/build.py              # → dist/quics-import.xml (+ dist/pages,
 python3 scripts/build.py --release    # also refuses while any TODO is left
 ```
 
+## Two theme shells, one content
+
+The live site can only use the classic theme **Twenty Twenty-One** (with the Twentig plugin), so that is
+the default (`theme` in `site/site.toml`). The pages are theme-neutral (literal colours and sizes, no
+theme presets), and the build wraps them in either shell:
+
+| | Twenty Twenty-One + Twentig (default) | Twenty Twenty-Five (`--theme twentytwentyfive`) |
+|---|---|---|
+| Header | Customizer: combined logo `assets/media/logo-quics-unime*.png`, menu "QuICS main" | template part `site/parts/header.html` |
+| Footer | synced pattern "QuICS footer" (= `site/parts/footer.html`), shown by Twentig | template part `site/parts/footer.html` |
+| Colours, fonts, widths | Customizer settings `site/tt21/customizer.json` → `dist/tt21-customizer.md` | global styles `site/styles.json` |
+| Home hero | Twentig template "Transparent header light" | `site/templates/front-page.html` |
+
 ## Preview locally (Node ≥ 18, no PHP or Docker needed)
 
 ```sh
-preview/run.sh                              # WordPress Playground on http://127.0.0.1:9400
-THEME=twentytwentythree preview/run.sh      # same with the fallback theme
+preview/run.sh                              # WordPress Playground on http://127.0.0.1:9400, TT21 + Twentig
+THEME=twentytwentyfive preview/run.sh       # the block-theme shell
 (cd preview && npm install)                 # once, for the checks below
 node preview/validate.mjs                   # every block must pass the editor's strict validation
 node preview/validate.mjs --shots           # + desktop/mobile screenshots in preview/.screens/
@@ -40,7 +53,8 @@ node preview/validate.mjs --fix-sources     # rewrite sources into the editor's 
 ```
 
 The preview imports the same WXR file as the live site, with the multisite restriction on
-`unfiltered_html` simulated, so what works here also imports there.
+`unfiltered_html` simulated, and (for TT21) applies `site/tt21/customizer.json` the way the checklist
+asks a person to. The first editor load can be slow; if `validate.mjs` times out, run it again.
 
 ## Going live, and editing later
 

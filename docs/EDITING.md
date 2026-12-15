@@ -6,8 +6,9 @@
 |---|---|
 | Text of Home, Research, People, Theses, Collaborations, Contact, IT | WordPress (*Pages*) |
 | Publications list (and "Recent work" on Home) | this repository: `data/publications.toml` |
-| Menu, header, footer | WordPress (*Appearance → Editor → Patterns → Template parts*) |
-| Colours and fonts | WordPress (*Appearance → Editor → Styles*). Please don't change them casually |
+| Menu | WordPress (*Appearance → Menus → QuICS main*) |
+| Footer | WordPress (*Patterns → QuICS footer*; edit it like a page) |
+| Logo, colours, fonts | WordPress (*Appearance → Customize*). Please don't change them casually |
 
 The page files in `content/pages/` are the **launch drafts**. Once the site is live, WordPress is the
 reference for those pages. Don't re-import them, or you'll overwrite colleagues' edits.

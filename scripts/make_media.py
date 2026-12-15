@@ -7,6 +7,8 @@
   placeholder-<initials>.png photo placeholder for each person in data/people.toml without a photo
   unime-seal.png             UniMe seal with a transparent background (from the site's existing logo)
   hero-strait.jpg            hero photo, resized (source and licence in assets/media/CREDITS.md)
+  logo-quics-unime.png       combined header logo for Twenty Twenty-One: UniMe seal | QuICS mark + wordmark
+  logo-quics-unime-light.png the same in white, for the transparent header over the home page photo
 
 Needs rsvg-convert and ImageMagick (magick). Downloads the seal and the photo on first run only.
 """
@@ -56,6 +58,33 @@ def placeholder(name, dest):
     tmp.unlink()
 
 
+def combined_logo(seal_png, dest, light=False):
+    """UniMe seal | QuICS mark + "QuICS Lab", as one image (Twenty Twenty-One shows a single logo)."""
+    import base64
+    ink, line = ("#FFFFFF", "#FFFFFF99") if light else ("#1C1A17", "#E2D7C3")
+    seal = seal_png
+    if light:  # white seal for dark backgrounds
+        seal = OUT / ".seal-light.png"
+        run("magick", str(seal_png), "-channel", "RGB", "-fill", "white", "-colorize", "100", "+channel", str(seal))
+    seal_b64 = base64.b64encode(seal.read_bytes()).decode()
+    mark = (ROOT / "assets" / "quics-mark.svg").read_text()
+    mark = mark[mark.index(">", mark.index("<svg")) + 1: mark.rindex("</svg>")].replace("#1C1A17", ink)
+    if light:
+        mark = mark.replace("#1F3A8A", "#FFFFFF")
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 440 96" width="880" height="192">
+  <image x="0" y="6" width="76" height="84" preserveAspectRatio="xMidYMid meet" xlink:href="data:image/png;base64,{seal_b64}"/>
+  <rect x="100" y="14" width="1.5" height="68" fill="{line}"/>
+  <g transform="translate(124 20) scale(0.875)">{mark}</g>
+  <text x="192" y="62" font-family="Georgia, 'DejaVu Serif', serif" font-size="40" font-weight="bold" fill="{ink}">QuICS Lab</text>
+</svg>"""
+    tmp = OUT / ".tmp.svg"
+    tmp.write_text(svg)
+    run("rsvg-convert", "-w", "880", "-h", "192", str(tmp), "-o", str(dest))
+    tmp.unlink()
+    if light:
+        seal.unlink()
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     cache = ROOT / "data" / "cache"
@@ -70,6 +99,9 @@ def main():
 
     seal = download(UNIME_SEAL, cache / "unime-seal-original.png")
     run("magick", str(seal), "-fuzz", "12%", "-transparent", "white", "-trim", "+repage", str(OUT / "unime-seal.png"))
+
+    combined_logo(OUT / "unime-seal.png", OUT / "logo-quics-unime.png")
+    combined_logo(OUT / "unime-seal.png", OUT / "logo-quics-unime-light.png", light=True)
 
     photo = download(HERO, cache / "hero-original.jpg")
     run("magick", str(photo), "-auto-orient", "-resize", "2400x", "-strip", "-interlace", "Plane",
