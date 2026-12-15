@@ -405,6 +405,9 @@ def customizer_checklist(site, theme):
             v = "; ".join(f"{loc}: menu “{slug}”" for loc, slug in v["nav_menu"].items())
         elif isinstance(v, bool):
             v = "on" if v else "off"
+        if v == "":  # a default choice: `where` already names it
+            lines.append(f"- [ ] **{s['where']}**")
+            continue
         lines.append(f"- [ ] **{s['where']}**: `{v}`" if not isinstance(v, str) or not v.startswith(("select", "primary"))
                      else f"- [ ] **{s['where']}**: {v}")
     lines += ["", "Then **Publish**, and outside the Customizer:", ""]

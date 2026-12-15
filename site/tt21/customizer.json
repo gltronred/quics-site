@@ -1,5 +1,5 @@
 {
-  "_comment": "Customizer settings for Twenty Twenty-One + Twentig (theme mods). Applied automatically in the preview; on the live site follow dist/tt21-customizer.md, generated from this file. Special values: {\"media\": file} = that file in the media library, {\"wp_block\": title} = that synced pattern, {\"nav_menu\": {location: slug}} = menu assignment.",
+  "_comment": "Customizer settings for Twenty Twenty-One + Twentig (theme mods). Applied automatically in the preview; on the live site follow dist/tt21-customizer.md, generated from this file. Special values: {\"media\": file} = that file in the media library, {\"wp_block\": title} = that synced pattern, {\"nav_menu\": {location: slug}} = menu assignment. Some settings only restate a Twentig default: the live site kept values from its old design, and the checklist must reset them.",
   "settings": [
     {
       "id": "custom_logo",
@@ -76,9 +76,29 @@
       "where": "Colors & Dark Mode → Subtle Background Color"
     },
     {
+      "id": "twentig_header_background_color",
+      "value": "",
+      "where": "Colors & Dark Mode → Header → Background Color: clear it (Default)"
+    },
+    {
+      "id": "twentig_footer_background_color",
+      "value": "",
+      "where": "Colors & Dark Mode → Footer → Background Color: clear it (Default)"
+    },
+    {
+      "id": "twentig_footer_link_color",
+      "value": "",
+      "where": "Colors & Dark Mode → Footer → Link Color: clear it (Default)"
+    },
+    {
       "id": "twentig_body_font_size",
       "value": 18,
       "where": "Fonts → Body Font Size (px)"
+    },
+    {
+      "id": "twentig_body_font",
+      "value": "",
+      "where": "Fonts → Body Font: System UI Font"
     },
     {
       "id": "twentig_heading_font",
@@ -101,6 +121,31 @@
       "where": "Fonts → Page Title Font Size (px)"
     },
     {
+      "id": "twentig_menu_font",
+      "value": "body",
+      "where": "Fonts → Menu Font: Body Font"
+    },
+    {
+      "id": "twentig_menu_font_weight",
+      "value": "400",
+      "where": "Fonts → Menu Font Weight: Regular 400"
+    },
+    {
+      "id": "twentig_menu_font_size",
+      "value": 20,
+      "where": "Fonts → Menu Font Size (px)"
+    },
+    {
+      "id": "twentig_menu_letter_spacing",
+      "value": 0,
+      "where": "Fonts → Menu Letter Spacing"
+    },
+    {
+      "id": "twentig_menu_text_transform",
+      "value": "",
+      "where": "Fonts → Menu Text Transform: None"
+    },
+    {
       "id": "twentig_local_fonts",
       "value": true,
       "where": "Fonts → Font Hosting → Host Google Fonts locally (tick)"
@@ -119,6 +164,21 @@
       "id": "twentig_header_decoration",
       "value": "",
       "where": "Header → Header Decoration: None"
+    },
+    {
+      "id": "twentig_header_padding",
+      "value": "large",
+      "where": "Header → Header Padding: Large"
+    },
+    {
+      "id": "twentig_header_sticky",
+      "value": false,
+      "where": "Header → Sticky Header (untick)"
+    },
+    {
+      "id": "twentig_header_breakpoint",
+      "value": "mobile",
+      "where": "Header → Header Breakpoint: Mobile"
     },
     {
       "id": "nav_menu_locations",
@@ -147,6 +207,11 @@
       "where": "Footer → Credit: None"
     },
     {
+      "id": "twentig_footer_width",
+      "value": "",
+      "where": "Footer → Footer Width: Wide"
+    },
+    {
       "id": "twentig_page_title_border",
       "value": false,
       "where": "Page → Standard Pages → Display a separator between the title and the content (untick)"
@@ -160,6 +225,11 @@
       "id": "twentig_button_shape",
       "value": "rounded",
       "where": "Additional Styling → Button Shape: Rounded"
+    },
+    {
+      "id": "twentig_links_style",
+      "value": "",
+      "where": "Additional Styling → Links Style: Default"
     }
   ],
   "other": [
