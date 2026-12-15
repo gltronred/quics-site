@@ -6,6 +6,8 @@
 
 include = [
   "10.3390/e28101060",              # Hybrid search, Entropy 2026
+  "10.1109/SmartComp-Companion70724.2026.00034", # A Recipe for Data-driven Medicine: Data Encoding, Machine Learning, and Quantum Computing
+  "10.1109/QSW67625.2025.00020",    # Comparing Quantum Machine Learning Approaches in Astrophysical Signal Detection
   "10.3390/quantum7020024",         # Quantum hashing review, Quantum Reports 2025
   "10.3389/fcomp.2025.1519212",     # Shallow QFA, Frontiers CS 2025
   "10.1134/s199508022302021x",
@@ -24,21 +26,10 @@ include = [
 exclude = []
 
 selected = [
-  "10.3390/e28101060",
+  #"10.3390/e28101060",
+  "10.1109/SmartComp-Companion70724.2026.00034",
+  "10.1109/QSW67625.2025.00020",
   "10.3390/quantum7020024",
-  "10.3389/fcomp.2025.1519212",
+  #"10.3389/fcomp.2025.1519212",
 ]
 
-[[extra]]
-title = "Comparing Quantum Machine Learning Approaches in Astrophysical Signal Detection"
-authors = "TODO: authors"
-venue = "arXiv preprint"
-year = 2025
-url = "TODO: arXiv URL"
-
-[[extra]]
-title = "Minimizing collisions for quantum hashing"
-authors = "TODO: authors"
-venue = "Journal of Engineering and Applied Sciences 12"
-year = 2017
-url = "TODO: link (DOI 10.3923/jeasci.2017.877.880 does not resolve)"
