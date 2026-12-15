@@ -5,23 +5,23 @@
 
 [[person]]
 name = "Salvatore Distefano"
-role = "TODO: verify role (e.g. Associate Professor of Computer Science)"
+role = "Full Professor"
 orcid = "0000-0002-2752-626X"
-profile = "TODO: UniMe profile URL"
+profile = "https://unifind.unime.it/get/person/026158"
 bio = "Works on distributed systems, from cloud and edge computing to the Internet of Things, with a long record in dependability and performance evaluation of complex systems. At QuICS he brings the systems view: how quantum resources fit into real computing infrastructures."
-interests = ["Distributed systems", "Edge & cloud", "Dependability"]
+interests = ["Distributed systems", "Edge & cloud", "Dependability", "Quantum computing"]
 
 [[person]]
 name = "Maurizio Giacobbe"
 role = "Researcher"
 orcid = "0000-0001-6178-7132"
-profile = "TODO: UniMe profile URL"
+profile = "https://unifind.unime.it/resource/person/9329"
 bio = "Electronic engineer with a PhD in Advanced Technologies for Information Engineering. His research covers cyber-physical systems, IoT, edge–cloud infrastructures and their security, with applications to smart cities."
 interests = ["Cyber-physical systems", "IoT", "Security"]
 
 [[person]]
 name = "Mansur Ziiatdinov"
-role = "TODO: verify role (e.g. Researcher)"
+role = "Postdoctoral Researcher"
 orcid = "0000-0001-7415-2726"
 aliases = ["Ziatdinov"]
 profile = "https://gltronred.info"
